@@ -118,6 +118,12 @@ test('renders a tenant-scoped read-only map detail and refreshes after group swi
     return route.fulfill({ json: detailByGroup[activeGroupId as keyof typeof detailByGroup] })
   })
 
+  await page.route('**/api/v1/maps/map-1/robot-positions', (route) =>
+    route.fulfill({ json: { data: { robots: [] }, message: 'OK', statusCode: 200 } }),
+  )
+  await page.route('**/api/v1/tags**', (route) =>
+    route.fulfill({ json: { data: [], message: 'OK', statusCode: 200 } }),
+  )
   await page.goto(MAP_DETAIL_URL)
 
   await expect(page.getByRole('heading', { level: 3, name: 'Warehouse — Floor 1' })).toBeVisible()

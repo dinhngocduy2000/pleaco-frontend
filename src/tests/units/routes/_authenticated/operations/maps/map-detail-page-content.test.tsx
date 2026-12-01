@@ -29,6 +29,7 @@ vi.mock('@tanstack/react-router', async (importOriginal) => {
 vi.mock('@/queries/use-auth-query', () => ({ useProfileQuery: useProfileQueryMock }))
 vi.mock('@/queries/use-maps-query', () => ({
   useMapDetailQuery: useMapDetailQueryMock,
+  useStartCleaningTaskMutation: () => ({ mutate: vi.fn(), isPending: false }),
   useUpdateMapMetadataMutation: () => ({ mutateAsync: vi.fn(), isPending: false }),
 }))
 vi.mock('@/queries/use-tags-query', () => ({ useTagsQuery: () => ({ data: { data: [] } }) }))
@@ -214,7 +215,8 @@ describe('MapDetailPage', () => {
 
     await renderMapDetailPage()
     expect(screen.getByRole('button', { name: 'Edit Metadata' })).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Adjust layout' }))
+    await user.click(screen.getByRole('button', { name: 'Actions' }))
+    await user.click(screen.getByRole('menuitem', { name: 'Adjust layout' }))
 
     expect(screen.getByTestId('map-boundary-step')).toHaveAttribute(
       'data-editor-map',
@@ -242,8 +244,44 @@ describe('MapDetailPage', () => {
 
       await renderMapDetailPage()
 
-      expect(screen.queryByRole('button', { name: 'Adjust layout' })).not.toBeInTheDocument()
+      await userEvent.setup().click(screen.getByRole('button', { name: 'Actions' }))
+      expect(screen.getByRole('menuitem', { name: 'Adjust layout' })).toHaveAttribute(
+        'aria-disabled',
+        'true',
+      )
       expect(screen.queryByRole('button', { name: 'Edit Metadata' })).not.toBeInTheDocument()
+    },
+  )
+
+  it.each(['group', 'map'])(
+    'closes cleaning selection when the active %s changes',
+    async (scope) => {
+      const user = userEvent.setup()
+      useProfileQueryMock.mockReturnValue({
+        data: { data: { group_id: 'group-1', group: { role: 'owner' } } },
+      })
+      const view = await renderMapDetailPage()
+      await user.click(screen.getByRole('button', { name: 'Actions' }))
+      await user.click(screen.getByRole('menuitem', { name: 'Start a cleaning task' }))
+      expect(screen.getByRole('dialog', { name: 'Start a cleaning task' })).toBeInTheDocument()
+      useProfileQueryMock.mockReturnValue({
+        data: {
+          data: { group_id: scope === 'group' ? 'group-2' : 'group-1', group: { role: 'owner' } },
+        },
+      })
+      useMapDetailQueryMock.mockReturnValue({
+        data: { data: { ...map, id: scope === 'map' ? 'map-2' : map.id } },
+        isError: false,
+        isLoading: false,
+      })
+      view.rerender(
+        <Suspense fallback={null}>
+          <MapDetailPage />
+        </Suspense>,
+      )
+      expect(
+        screen.queryByRole('dialog', { name: 'Start a cleaning task' }),
+      ).not.toBeInTheDocument()
     },
   )
 

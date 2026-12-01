@@ -1,8 +1,9 @@
 import { createFileRoute, Link } from '@tanstack/react-router'
-import { ArrowLeft, Map as MapIcon, ScanLine } from 'lucide-react'
+import { ArrowLeft, Map as MapIcon } from 'lucide-react'
 import { useState } from 'react'
 import AppDialogComponent from '@/components/reusable/app-dialog/app-dialog-component'
 import { Button } from '@/components/ui/button'
+import { CardFooter } from '@/components/ui/card'
 import { Empty, EmptyDescription, EmptyHeader, EmptyMedia, EmptyTitle } from '@/components/ui/empty'
 import { Spinner } from '@/components/ui/spinner'
 import { TypographyH3 } from '@/components/ui/typography'
@@ -13,6 +14,7 @@ import { hasRoleAccess } from '@/lib/role-access'
 import { getTranslations } from '@/lib/translation'
 import { useProfileQuery } from '@/queries/use-auth-query'
 import { useMapDetailQuery } from '@/queries/use-maps-query'
+import { MapCleaningActions } from '@/routes/_authenticated/operations/components/maps/detail/-map-cleaning-actions'
 import { MapDetailGrid } from '@/routes/_authenticated/operations/components/maps/detail/-map-detail-grid'
 import { MapDetailMetadataCard } from '@/routes/_authenticated/operations/components/maps/detail/-map-detail-metadata-card'
 import { MapDetailRobotsCard } from '@/routes/_authenticated/operations/components/maps/detail/-map-detail-robots-card'
@@ -101,12 +103,21 @@ function MapDetailPage() {
             {map.name}
           </TypographyH3>
         </Button>
-        {canAdjustBoundary && (
-          <Button variant="outline" type="button" onClick={() => setAdjustLayoutOpen(true)}>
-            <ScanLine aria-hidden="true" />
-            {t.map_boundary_adjust_title()}
-          </Button>
-        )}
+        <MapCleaningActions
+          key={`${profileResponse?.data.group_id}:${map.id}`}
+          map={map}
+          canAdjustBoundary={canAdjustBoundary}
+          canStart={
+            Boolean(profileResponse?.data.group_id) &&
+            hasRoleAccess(profileResponse?.data.group?.role, [
+              GroupRole.MEMBER,
+              GroupRole.MODERATOR,
+              GroupRole.ADMIN,
+              GroupRole.OWNER,
+            ])
+          }
+          onAdjust={() => setAdjustLayoutOpen(true)}
+        />
       </div>
       <div className="flex min-h-0 flex-1 flex-wrap items-stretch gap-4 overflow-y-auto pr-2">
         <MapDetailGrid
@@ -122,6 +133,11 @@ function MapDetailPage() {
             canEdit={canAdjustBoundary}
           />
           <MapDetailRobotsCard />
+          <CardFooter>
+            <Button type="button" variant="outline" onClick={() => undefined}>
+              {t.map_detail_manage_robot_assignment()}
+            </Button>
+          </CardFooter>
         </aside>
       </div>
       <AppDialogComponent

@@ -48,4 +48,5 @@ export enum MAPS_ENDPOINTS {
   UPDATE_METADATA = '/maps',
   SAVE_LAYOUT = '/maps/layouts',
   ASSIGN_DOCKING_STATION_ROBOT = '/maps',
+  START_CLEANING_TASK = '/maps/{map_id}/cleaning-tasks',
 }

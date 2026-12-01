@@ -1,5 +1,6 @@
 import type z from 'zod'
 import type {
+  CleaningTaskStatusType,
   DockingStationHeading,
   GeometryType,
   MapBoundarySource,
@@ -144,4 +145,19 @@ export type IMapDetailInfo = {
   boundary: Geometry | null
   zones: IMapDetailZoneInfo[]
   docking_stations: IDockingStationInfo[]
+}
+
+export type IStartCleaningTaskRequest = { map_id: string; robot_id: string }
+export type ICleaningTaskInfo = {
+  task_id: string
+  group_id: string
+  map_id: string
+  robot_id: string
+  status: CleaningTaskStatusType
+  completed_moves: number
+  total_moves: number
+  occupancy_retries_used: number
+  next_waypoint?: { x: number; y: number } | null
+  next_check_at?: string | null
+  terminal_reason?: string | null
 }

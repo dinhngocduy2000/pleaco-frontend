@@ -55,10 +55,6 @@ export function MapAssignRobotDialog({
   )
 
   useEffect(() => {
-    if (open) setSelectedRobotId(undefined)
-  }, [open])
-
-  useEffect(() => {
     if (selectedRobotId && otherStationRobotIds.has(selectedRobotId)) {
       setSelectedRobotId(undefined)
     }
@@ -111,13 +107,13 @@ export function MapAssignRobotDialog({
                 <MapDetailRobotItem
                   key={robot.id}
                   robot={robot}
+                  onClick={setSelectedRobotId}
                   selection={{
                     selected: selectedRobotId === robot.id,
                     disabled,
                     disabledReason: disabled
                       ? t.map_detail_station_robot_assigned_elsewhere()
                       : undefined,
-                    onSelect: setSelectedRobotId,
                   }}
                 />
               )

@@ -321,5 +321,11 @@
   "map_metadata_tags_error": "Could not load tags. Current selections are preserved.",
   "validation_map_metadata_name_max": "Name must be at most 50 characters",
   "validation_map_metadata_description_max": "Description must be at most 250 characters",
-  "validation_map_metadata_tag_invalid": "Select valid tags"
+  "validation_map_metadata_tag_invalid": "Select valid tags",
+  "map_detail_actions": "Actions",
+  "map_cleaning_title": "Start a cleaning task",
+  "map_cleaning_description": "Choose one robot assigned to this map.",
+  "map_cleaning_start": "Start",
+  "map_cleaning_pending": "Starting…",
+  "map_cleaning_success": "Cleaning task initiated successfully."
 }
