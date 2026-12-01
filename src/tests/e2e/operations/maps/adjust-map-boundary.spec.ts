@@ -105,7 +105,8 @@ async function setup(
 }
 
 async function openEditor(page: Page) {
-  await page.getByRole('button', { name: 'Adjust layout' }).click()
+  await page.getByRole('button', { name: 'Actions', exact: true }).click()
+  await page.getByRole('menuitem', { name: 'Adjust layout' }).click()
   const dialog = page
     .getByRole('dialog')
     .filter({ has: page.getByRole('heading', { name: 'Adjust layout' }) })
@@ -175,7 +176,8 @@ for (const role of ['admin', 'owner']) {
 for (const role of ['member', 'moderator', 'guest', '']) {
   test(`${role || 'unknown role'} cannot adjust boundaries`, async ({ page }) => {
     const { requests } = await setup(page, role)
-    await expect(page.getByRole('button', { name: 'Adjust layout' })).not.toBeVisible()
+    await page.getByRole('button', { name: 'Actions', exact: true }).click()
+    await expect(page.getByRole('menuitem', { name: 'Adjust layout' })).toBeDisabled()
     await expect(page.getByRole('dialog')).not.toBeVisible()
     expect(requests).toEqual([])
   })
