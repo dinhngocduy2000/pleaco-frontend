@@ -321,5 +321,11 @@
   "map_metadata_tags_error": "Không thể tải nhãn. Các lựa chọn hiện tại được giữ nguyên.",
   "validation_map_metadata_name_max": "Tên không được vượt quá 50 ký tự",
   "validation_map_metadata_description_max": "Mô tả không được vượt quá 250 ký tự",
-  "validation_map_metadata_tag_invalid": "Vui lòng chọn nhãn hợp lệ"
+  "validation_map_metadata_tag_invalid": "Vui lòng chọn nhãn hợp lệ",
+  "map_detail_actions": "Thao tác",
+  "map_cleaning_title": "Bắt đầu nhiệm vụ làm sạch",
+  "map_cleaning_description": "Chọn một robot được gán cho bản đồ này.",
+  "map_cleaning_start": "Bắt đầu",
+  "map_cleaning_pending": "Đang bắt đầu…",
+  "map_cleaning_success": "Đã khởi tạo nhiệm vụ làm sạch thành công."
 }

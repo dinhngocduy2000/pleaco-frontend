@@ -56,15 +56,19 @@ const getOperationalStatusPresentation = (status: RobotOperationStatusType) => {
 
 type MapDetailRobotItemProps = {
   robot: IMapDetailRobotInfo
+  onClick?: (robotId: string) => void
   selection?: {
     selected: boolean
     disabled?: boolean
     disabledReason?: string
-    onSelect: (robotId: string) => void
   }
 }
 
-export function MapDetailRobotItem({ robot, selection }: MapDetailRobotItemProps) {
+export function MapDetailRobotItem({
+  robot,
+  selection,
+  onClick = () => undefined,
+}: MapDetailRobotItemProps) {
   const connectionLabel = getConnectionLabel(robot.connection_status)
   const operationalStatus = getOperationalStatusPresentation(robot.operational_status)
   const content = (
@@ -89,18 +93,18 @@ export function MapDetailRobotItem({ robot, selection }: MapDetailRobotItemProps
 
   return (
     <li className="min-w-0">
-      {selection ? (
+      {selection || onClick ? (
         <Button
-          aria-pressed={selection.selected}
+          aria-pressed={selection?.selected}
           className={`h-auto w-full min-w-0 justify-start gap-3 rounded-lg border px-3 py-3 text-left shadow-none transition-colors ${
-            selection.selected
+            selection?.selected
               ? 'border-green-600! bg-green-50/60 dark:bg-green-950/30'
               : 'hover:bg-accent/50'
           } disabled:cursor-not-allowed disabled:opacity-60`}
-          disabled={selection.disabled}
+          disabled={selection?.disabled}
           type="button"
           variant="outline"
-          onClick={() => selection.onSelect(robot.id)}
+          onClick={() => onClick(robot.id)}
         >
           {content}
         </Button>

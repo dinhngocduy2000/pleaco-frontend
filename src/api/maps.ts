@@ -2,11 +2,13 @@ import { MAPS_ENDPOINTS } from '@/enum/endpoints'
 import type { IResponseData, IResponseDataWithPage } from '@/interface/api-response'
 import type {
   IAssignDockingStationRobotRequest,
+  ICleaningTaskInfo,
   ICreateMapRequest,
   IMapDetailInfo,
   IMapListInfo,
   IMapListRequest,
   ISaveMapLayoutRequest,
+  IStartCleaningTaskRequest,
   IUpdateMapMetadataRequest,
 } from '@/interface/maps'
 import { paramsSerializer } from '@/lib/utils'
@@ -67,3 +69,11 @@ export const getMapRobotPositionsApi = async (
 ): Promise<IResponseData<{ robots: MapRobotPosition[] }>> => {
   return await axiosConfig.get(`${MAPS_ENDPOINTS.DETAIL}/${mapId}/robot-positions`, { signal })
 }
+
+export const startCleaningTaskApi = async ({
+  map_id,
+  robot_id,
+}: IStartCleaningTaskRequest): Promise<IResponseData<ICleaningTaskInfo>> =>
+  await axiosConfig.post(`${MAPS_ENDPOINTS.START_CLEANING_TASK.replace('{map_id}', map_id)}`, {
+    robot_id,
+  })

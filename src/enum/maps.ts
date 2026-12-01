@@ -5,6 +5,19 @@ export const MapStatus = {
 
 export type MapStatusType = (typeof MapStatus)[keyof typeof MapStatus]
 
+export const CleaningTaskStatus = {
+  QUEUED: 'QUEUED',
+  WAITING_INTERVAL: 'WAITING_INTERVAL',
+  WAITING_OCCUPANCY: 'WAITING_OCCUPANCY',
+  AWAITING_ACK: 'AWAITING_ACK',
+  SUCCEEDED: 'SUCCEEDED',
+  FAILED: 'FAILED',
+  CANCELLED: 'CANCELLED',
+  TIMED_OUT: 'TIMED_OUT',
+} as const
+
+export type CleaningTaskStatusType = (typeof CleaningTaskStatus)[keyof typeof CleaningTaskStatus]
+
 export const MapOrderDirection = {
   ASC: 'asc',
   DESC: 'desc',

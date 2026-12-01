@@ -6,17 +6,20 @@ import {
   getMapRobotPositionsApi,
   getMapsApi,
   saveMapLayoutApi,
+  startCleaningTaskApi,
   updateMapMetadataApi,
 } from '@/api/maps'
 import { MAPS_ENDPOINTS } from '@/enum/endpoints'
 import type { IResponseData, IResponseDataWithPage } from '@/interface/api-response'
 import type {
   IAssignDockingStationRobotRequest,
+  ICleaningTaskInfo,
   ICreateMapRequest,
   IMapDetailInfo,
   IMapListInfo,
   IMapListRequest,
   ISaveMapLayoutRequest,
+  IStartCleaningTaskRequest,
   IUpdateMapMetadataRequest,
 } from '@/interface/maps'
 import type { IMutation, ReactQueryHookParams } from '@/interface/utils'
@@ -177,3 +180,10 @@ export const useMapRobotPositionsQuery = (mapId: string, groupId: string) =>
     refetchInterval: 3_000,
     retry: false,
   })
+
+export const useStartCleaningTaskMutation = ({
+  onSuccess,
+  onError,
+  onMutate,
+}: IMutation<IResponseData<ICleaningTaskInfo>, IStartCleaningTaskRequest> = {}) =>
+  useMutation({ mutationFn: startCleaningTaskApi, retry: false, onSuccess, onError, onMutate })
