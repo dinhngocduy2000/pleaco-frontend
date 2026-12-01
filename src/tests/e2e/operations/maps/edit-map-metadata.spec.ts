@@ -102,6 +102,9 @@ async function setup(page: Page, role = 'owner') {
       },
     }),
   )
+  await page.route(`**${detailPath}/robot-positions`, (route) =>
+    route.fulfill({ json: { data: { robots: [] }, message: 'OK', statusCode: 200 } }),
+  )
   await page.route(`**${detailPath}`, async (route) => {
     if (route.request().method() === 'PUT') {
       const body = route.request().postDataJSON() as Metadata
