@@ -64,11 +64,8 @@ type MapDetailRobotItemProps = {
   }
 }
 
-export function MapDetailRobotItem({
-  robot,
-  selection,
-  onClick = () => undefined,
-}: MapDetailRobotItemProps) {
+export function MapDetailRobotItem(props: MapDetailRobotItemProps) {
+  const { robot, selection, onClick = () => undefined } = props
   const connectionLabel = getConnectionLabel(robot.connection_status)
   const operationalStatus = getOperationalStatusPresentation(robot.operational_status)
   const content = (
@@ -93,7 +90,7 @@ export function MapDetailRobotItem({
 
   return (
     <li className="min-w-0">
-      {selection || onClick ? (
+      {selection || props.onClick ? (
         <Button
           aria-pressed={selection?.selected}
           className={`h-auto w-full min-w-0 justify-start gap-3 rounded-lg border px-3 py-3 text-left shadow-none transition-colors ${
